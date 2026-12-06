@@ -285,3 +285,71 @@ if (pedidoOtto) {
 }
 
 
+
+
+// ===== EXERCÍCIO 1 (FÁCIL): criação e acesso =====
+
+// 1) Crie um objeto chamado filmeFavorito com as propriedades:
+//    titulo, ano e nota
+
+
+// 2) Exiba no console o título usando PONTO
+//    e o ano usando COLCHETES
+
+
+// 3) Adicione uma nova propriedade chamada assistido com o valor true
+//    e altere o valor da nota para outro número
+
+
+// 4) Exiba o objeto inteiro no console
+
+
+
+
+
+// ===== EXERCÍCIO 2 (MÉDIO): método + this =====
+
+// 1) Crie um objeto chamado contaBanco com as propriedades:
+//    titular e saldo
+
+
+// 2) Dentro dele, crie o método depositar(valor)
+//    que SOMA o valor ao saldo (use this)
+
+
+// 3) Dentro dele, crie o método exibirSaldo()
+//    que exibe no console: "Titular: X | Saldo: R$ Y" (use this)
+
+
+// 4) Deposite 100 reais e chame exibirSaldo()
+
+
+// DICA: dentro de um método de objeto, qual forma de declarar
+// a função mantém o this apontando para o objeto?
+
+
+
+
+// ===== EXERCÍCIO 3 (DIFÍCIL): desestruturação =====
+
+const alunoDados = {
+  nome: "Vitor",
+  idade: 20,
+  curso: { nome: "Engenharia de Software", semestre: 4 },
+  contatos: { email: "vitor@exemplo.com" }
+};
+
+// 1) Com UMA ÚNICA desestruturação, pegue:
+//    nome, idade e o semestre (que está dentro de curso)
+
+
+// 2) Pegue o telefone de contatos com valor padrão "não informado"
+//    (essa propriedade não existe no objeto)
+
+
+// 3) Crie uma função resumoAluno que receba o objeto já desestruturado
+//    no PARÂMETRO (nome e idade) e devolva o texto:
+//    "Vitor tem 20 anos"
+
+
+// 4) Chame a função com alunoDados e exiba o resultado no console
