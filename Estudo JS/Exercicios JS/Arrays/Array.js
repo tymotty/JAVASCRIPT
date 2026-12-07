@@ -324,95 +324,87 @@ if (pedidoOtto) {
 }
 
 
-// ------------------------------------------------------------
-// EXTRA: Exercício incompleto (falta o array `produtos`)
-// ------------------------------------------------------------
-
-//=============filter, map (objeto novo), find======
-//18
-
-// OBS: o array "produtos" não estava no arquivo, então este código ainda não roda.
-// Precisa de campos: nome, preco, estoque, tags
-
-const produtosVeraoComDesconto = produtos
-  .filter(produto => produto.estoque > 0 && produto.tags.includes("verao"))
-  .map(produto => ({
-    nome: produto.nome,
-    precoFinal: produto.preco * 0.9
-  }));
-
-// Versão 1 (não funciona: as chaves {} sem return fazem o find sempre devolver undefined)
-const produtoSemEstoque = produtos.find((item)=>{
-  item.estoque === 0 && item.preco>250
-})
-
-// Versão 2 (correta)
-const produtoSemEstoqueCaro = produtos.find(produto => produto.estoque === 0 && produto.preco > 250);
 
 
-// ===== EXERCÍCIO 1 (FÁCIL): criação e acesso =====
+//-----------------------------------------------------------------
+//                REVISAO DE CONTEUDOS DE JS: GERAL
+//-----------------------------------------------------------------
 
-// 1) Crie um objeto chamado filmeFavorito com as propriedades:
-//    titulo, ano e nota
-
-
-// 2) Exiba no console o título usando PONTO
-//    e o ano usando COLCHETES
-
-
-// 3) Adicione uma nova propriedade chamada assistido com o valor true
-//    e altere o valor da nota para outro número
-
-
-// 4) Exiba o objeto inteiro no console
-
-
-
-
-
-// ===== EXERCÍCIO 2 (MÉDIO): método + this =====
-
-// 1) Crie um objeto chamado contaBanco com as propriedades:
-//    titular e saldo
-
-
-// 2) Dentro dele, crie o método depositar(valor)
-//    que SOMA o valor ao saldo (use this)
-
-
-// 3) Dentro dele, crie o método exibirSaldo()
-//    que exibe no console: "Titular: X | Saldo: R$ Y" (use this)
-
-
-// 4) Deposite 100 reais e chame exibirSaldo()
-
-
-// DICA: dentro de um método de objeto, qual forma de declarar
-// a função mantém o this apontando para o objeto?
-
-
-
-
-// ===== EXERCÍCIO 3 (DIFÍCIL): desestruturação =====
-
-const alunoDados = {
-  nome: "Vitor",
-  idade: 20,
-  curso: { nome: "Engenharia de Software", semestre: 4 },
-  contatos: { email: "vitor@exemplo.com" }
+//01 - Facil:  Ficha de livro
+// 1. Crie um objeto "livro" com: titulo, autor, paginas e lido (false)
+const livro = {
+  titulo: "Shadow slave",
+  autor: "Guiltythree",
+  paginas: 3360,
+  lido: false
 };
 
-// 1) Com UMA ÚNICA desestruturação, pegue:
-//    nome, idade e o semestre (que está dentro de curso)
+// 2. Mostre no console o titulo usando PONTO
+console.log(livro.titulo);
+
+// 3. Mostre no console o autor usando COLCHETES
+console.log(livro["autor"]); // Como é texto direto (não variável), usa-se aspas
+
+// 4. Altere "lido" para true
+livro.lido = true;
+
+// 5. Adicione uma propriedade nova "genero"
+livro.genero = "Fantasia";
+
+// 6. Mostre o objeto inteiro no console
+console.log(livro);
 
 
-// 2) Pegue o telefone de contatos com valor padrão "não informado"
-//    (essa propriedade não existe no objeto)
+//02 - Médio: Conta bancária
+// 1. Crie um objeto "conta" com: titular, saldo (100) e ativa (true)
+const conta = {titular: "Timóteo", saldo: 100, ativa: true}
+
+// 2. Crie uma variável "campo" com o texto "saldo"
+const campo = "saldo"
+
+// 3. Mostre o valor do saldo acessando pela variável "campo" (colchetes)
+console.log(conta[campo])
+
+// 4. Adicione ao objeto um método "depositar" que recebe um valor
+//    e soma ao saldo usando this
+conta.depositar = function(valor) {
+  this.saldo
+}
+
+// 5. Adicione um método "resumo" que retorna a string:
+//    "Titular: <nome> | Saldo: <saldo>"
+conta.resumo = function() {
+  return `Titular: ${this.titular} | Saldo: ${this.saldo}`;
+};
+
+// 6. Chame depositar(50) e depois mostre o resultado de resumo()
+conta.depositar(50);
+console.log(conta.resumo());
 
 
-// 3) Crie uma função resumoAluno que receba o objeto já desestruturado
-//    no PARÂMETRO (nome e idade) e devolva o texto:
-//    "Vitor tem 20 anos"
 
 
-// 4) Chame a função com alunoDados e exiba o resultado no console
+//03 - Difícil: Jogador de videogame
+// 1. Crie um objeto "jogador" com: nome, vida (100), pontos (0)
+const jogador = {nome:"tmotty", vida: 100, pontos:0}
+
+// 2. Método "sofrerDano(valor)": diminui a vida, mas a vida nunca fica abaixo de 0
+jogador = function sofrerDano(valor){
+  if(jogador.vida > 0 ) {
+    jogador.vida - valor
+  }
+}
+
+// 3. Método "ganharPontos(valor)": soma nos pontos
+jogador = function ganharPontos(valor){
+  jogador.pontos + valor
+}
+
+// 4. Método "estaVivo()": retorna true se vida > 0, senão false
+ 
+
+// 5. Método "status()": retorna um texto como
+//    "<nome> - vida: X - pontos: Y - <vivo ou derrotado>"
+//    (use estaVivo() dentro dele, via this)
+// 6. Teste: ganharPontos(30), sofrerDano(70), mostre status(),
+//    sofrerDano(50), mostre status()
