@@ -1231,3 +1231,21 @@ if (assinaturasFiltradas.length === 0) {
     textoResumo.classList.add("acima-limite");
   }
 }
+
+
+
+
+// 1. Selecione o h1 pelo id e troque o texto dele para "Painel de gastos"
+
+
+// 2. Selecione TODOS os elementos com a classe "aviso"
+//    e troque o texto de cada um para "Pronto!"
+
+
+// 3. Selecione o primeiro <li> da lista (use querySelector dentro de #lista)
+//    e mostre o texto dele no console
+
+
+// 4. Descubra quantos <li> existem em #lista e mostre no console
+//    (ex: "A lista tem X itens")
+
