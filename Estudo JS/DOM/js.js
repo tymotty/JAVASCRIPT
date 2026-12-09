@@ -1236,16 +1236,25 @@ if (assinaturasFiltradas.length === 0) {
 
 
 // 1. Selecione o h1 pelo id e troque o texto dele para "Painel de gastos"
+const titulo = document.getElementById("titulo"); // Substitua "titulo" pelo id real do seu h1
+titulo.textContent = "Painel de gastos";
 
 
 // 2. Selecione TODOS os elementos com a classe "aviso"
 //    e troque o texto de cada um para "Pronto!"
+const avisos = document.querySelectorAll(".aviso");
+avisos.forEach((aviso) => {
+  aviso.textContent = "Pronto!";
+});
 
 
 // 3. Selecione o primeiro <li> da lista (use querySelector dentro de #lista)
 //    e mostre o texto dele no console
+const primeiroItem = document.querySelector("#lista li");
+console.log(primeiroItem.textContent);
 
 
 // 4. Descubra quantos <li> existem em #lista e mostre no console
 //    (ex: "A lista tem X itens")
-
+const todosOsItens = document.querySelectorAll("#lista li");
+console.log(`A lista tem ${todosOsItens.length} itens`);
