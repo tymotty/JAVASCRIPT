@@ -1258,3 +1258,46 @@ console.log(primeiroItem.textContent);
 //    (ex: "A lista tem X itens")
 const todosOsItens = document.querySelectorAll("#lista li");
 console.log(`A lista tem ${todosOsItens.length} itens`);
+
+
+
+//===============REVISAO 
+
+
+
+const titulo = document.getElementById("titulo");
+titulo.textContent = "Minhas Tarefas";
+titulo.style.color = "blue";
+
+
+
+const entrada = document.getElementById("entrada");
+const btnAdd = document.getElementById("btnAdd");
+const lista = document.getElementById("lista");
+
+btnAdd.addEventListener("click", () => {
+  const texto = entrada.value.trim();
+  if (texto === "") return;
+
+  const li = document.createElement("li");
+  li.textContent = texto;
+  lista.appendChild(li);
+
+  entrada.value = "";
+  entrada.focus();
+});
+
+
+
+
+lista.addEventListener("click", (e) => {
+  if (e.target.tagName === "LI") {
+    e.target.classList.toggle("concluida");
+  }
+});
+
+lista.addEventListener("dblclick", (e) => {
+  if (e.target.tagName === "LI") {
+    e.target.remove();
+  }
+});
