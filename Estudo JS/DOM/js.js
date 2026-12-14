@@ -1265,67 +1265,68 @@ console.log(`A lista tem ${todosOsItens.length} itens`);
 
 
 
-const titulo = document.getElementById("titulo");
-titulo.textContent = "Minhas Tarefas";
-titulo.style.color = "blue";
+// EXERCÍCIO 1: Seleção de elementos
 
+// 1. Guarde o h2 em uma variável usando o id
 
+// 2. Guarde o primeiro .preco em outra variável
 
-const entrada = document.getElementById("entrada");
-const btnAdd = document.getElementById("btnAdd");
-const lista = document.getElementById("lista");
-
-btnAdd.addEventListener("click", () => {
-  const texto = entrada.value.trim();
-  if (texto === "") return;
-
-  const li = document.createElement("li");
-  li.textContent = texto;
-  lista.appendChild(li);
-
-  entrada.value = "";
-  entrada.focus();
-});
-
-
-
-
-lista.addEventListener("click", (e) => {
-  if (e.target.tagName === "LI") {
-    e.target.classList.toggle("concluida");
-  }
-});
-
-lista.addEventListener("dblclick", (e) => {
-  if (e.target.tagName === "LI") {
-    e.target.remove();
-  }
-});
+// 3. Guarde todos os .preco em uma terceira variável
+//    e mostre no console quantos existem
 
 
 
 
 
-// 1. Selecione o h1 pelo id e troque o texto dele para "Painel de gastos"
-const titulo = document.getElementById("titulo"); // Substitua "titulo" pelo id real do seu h1
-titulo.textContent = "Painel de gastos";
+// EXERCÍCIO 2: textContent
+
+// 1. Mude o texto do h2 para "Smartphone"
+
+// 2. Percorra todos os .preco com forEach
+//    e troque o texto de cada um para "Consulte"
+
+// 3. Atribua "<b>teste</b>" ao h2 e observe o que aparece na tela
 
 
-// 2. Selecione TODOS os elementos com a classe "aviso"
-//    e troque o texto de cada um para "Pronto!"
-const avisos = document.querySelectorAll(".aviso");
-avisos.forEach((aviso) => {
-  aviso.textContent = "Pronto!";
-});
 
 
-// 3. Selecione o primeiro <li> da lista (use querySelector dentro de #lista)
-//    e mostre o texto dele no console
-const primeiroItem = document.querySelector("#lista li");
-console.log(primeiroItem.textContent);
 
 
-// 4. Descubra quantos <li> existem em #lista e mostre no console
-//    (ex: "A lista tem X itens")
-const todosOsItens = document.querySelectorAll("#lista li");
-console.log(`A lista tem ${todosOsItens.length} itens`);
+// EXERCÍCIO 3: classList
+
+
+// 1. Ao clicar no botão, use toggle para ligar e desligar
+//    a classe "destaque" no parágrafo
+
+// 2. Bônus: mude o texto do botão para "Remover destaque"
+//    ou "Adicionar destaque" conforme o estado, usando contains
+
+
+
+
+
+// EXERCÍCIO 4: createElement
+
+
+// 1. Percorra o array com forEach e crie um <li> para cada fruta
+//    dentro da ul
+
+// 2. Bônus: adicione a classe "item" em cada li
+
+
+
+
+
+// EXERCÍCIO 5: Juntando tudo (remove)
+
+
+// 1. Ao clicar em "Adicionar", se o input não estiver vazio,
+//    crie um <li> com o texto digitado e um botão "X" dentro dele
+//    (use textContent, nunca innerHTML)
+
+// 2. Ao clicar no "X", remova aquele li
+
+// 3. Ao clicar no texto do li, alterne a classe "feito" com classList.toggle
+
+// 4. Mantenha o #contador atualizado com textContent,
+//    usando querySelectorAll("li").length
