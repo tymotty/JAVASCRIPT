@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exercicios DOM</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercícios DOM</title>
 </head>
 <body>
-    <h1 id="titulo">Minha página</h1>
+
+<!-- ==================== 01 - Minha página ==================== -->
+<h1 id="titulo">Minha página</h1>
 
 <p class="mensagem">Primeira mensagem</p>
 
@@ -16,9 +17,7 @@
 <button id="botao">Enviar</button>
 
 
-
-
-
+<!-- ==================== 02 - Produtos e descrições ==================== -->
 <h1 class="titulo">Produtos</h1>
 
 <p id="preco">R$ 50,00</p>
@@ -30,8 +29,7 @@
 <p class="descricao">Produto C</p>
 
 
-
-
+<!-- ==================== 03 - Minha loja: preços e botões ==================== -->
 <h1 id="titulo">Minha loja</h1>
 
 <p class="preco">R$ 30,00</p>
@@ -41,10 +39,7 @@
 <button id="cancelar">Cancelar</button>
 
 
-
-
-
-
+<!-- ==================== 04 - Section de produtos e footer ==================== -->
 <section id="produtos">
   <h2 class="titulo">Produtos disponíveis</h2>
 
@@ -60,9 +55,7 @@
 </footer>
 
 
-
-
-
+<!-- ==================== 05 - Descrição e input de produto ==================== -->
 <h1 id="titulo">Produtos</h1>
 
 <p id="descricao">Descrição original</p>
@@ -72,8 +65,7 @@
 <div id="resultado"></div>
 
 
-
-
+<!-- ==================== 06 - Cadastro de produtos ==================== -->
 <h1 id="titulo">Cadastro de produtos</h1>
 
 <input id="nome" type="text" value="Mouse">
@@ -83,8 +75,7 @@
 <div id="resultado"></div>
 
 
-
-
+<!-- ==================== 07 - Cálculo de preço ==================== -->
 <h1 id="titulo">Minha loja</h1>
 
 <p id="mensagem">Nenhum produto selecionado.</p>
@@ -97,11 +88,11 @@
 <p id="resultado">Preço não calculado.</p>
 
 
-
+<!-- ==================== 08 - Card vazio ==================== -->
 <div id="card"></div>
 
 
-
+<!-- ==================== 09 - Cadastro e perfil ==================== -->
 <h1 id="titulo">Cadastro</h1>
 
 <input id="nome" type="text" value="Lucas">
@@ -110,36 +101,44 @@
 
 <div id="perfil"></div>
 
+
+<!-- ==================== 10 - Status e classes ==================== -->
 <p id="status" class="inativo">Sistema desligado</p>
 
 <p id="mensagem" class="sucesso">Cadastro realizado!</p>
 
 
+<!-- ==================== 11 - Campo de senha ==================== -->
 <input id="senha" type="password" placeholder="Digite sua senha">
 
 
+<!-- ==================== 12 - E-mail e botão desabilitados ==================== -->
 <input id="email" placeholder="Digite seu e-mail" disabled>
 
 <button id="enviar" disabled>Enviar</button>
 
 
+<!-- ==================== 13 - Mensagem de cadastro ==================== -->
 <p id="mensagem">Cadastro realizado!</p>
 
 
-
+<!-- ==================== 14 - Mostrar mensagem ==================== -->
 <button id="botao">Mostrar mensagem</button>
 <p id="resultado"></p>
 
 
+<!-- ==================== 15 - Contador de cliques ==================== -->
 <button id="botao">Clique em mim</button>
 <p id="contador">Você clicou 0 vezes.</p>
 
 
+<!-- ==================== 16 - Adicionar e zerar ==================== -->
 <button id="adicionar">Adicionar</button>
 <button id="zerar">Zerar</button>
 <p id="contador">Contagem: 0</p>
 
 
+<!-- ==================== 17 - Select de curso ==================== -->
 <select id="curso">
     <option value="">Selecione um curso</option>
     <option value="javascript">JavaScript</option>
@@ -149,10 +148,14 @@
 
 <p id="resultado"></p>
 
+
+<!-- ==================== 18 - Confirmar nome ==================== -->
 <input id="nome" placeholder="Digite seu nome">
 <button id="botao">Confirmar</button>
 <p id="resultado"></p>
 
+
+<!-- ==================== 19 - Formulário com nome ==================== -->
 <form id="formulario">
     <input id="nome" placeholder="Digite seu nome">
     <button type="submit">Enviar</button>
@@ -160,6 +163,8 @@
 
 <p id="resultado"></p>
 
+
+<!-- ==================== 20 - Formulário com nome (repetido do 19) ==================== -->
 <form id="formulario">
     <input id="nome" placeholder="Digite seu nome">
     <button type="submit">Enviar</button>
@@ -168,7 +173,7 @@
 <p id="resultado"></p>
 
 
-
+<!-- ==================== 21 - Botões de produtos ==================== -->
 <div id="produtos">
     <button>Mouse</button>
     <button>Teclado</button>
@@ -177,6 +182,8 @@
 
 <p id="resultado"></p>
 
+
+<!-- ==================== 22 - Lista de tarefas ==================== -->
 <div id="lista-tarefas">
     <button>Estudar JavaScript</button>
     <button>Estudar SQL</button>
@@ -184,6 +191,7 @@
 </div>
 
 
+<!-- ==================== 23 - Botões de produtos (repetido do 21) ==================== -->
 <div id="produtos">
     <button>Mouse</button>
     <button>Teclado</button>
@@ -192,14 +200,17 @@
 
 <p id="resultado"></p>
 
+
+<!-- ==================== 24 - Lista de tarefas com resultado ==================== -->
 <div id="lista-tarefas">
     <button>Estudar JavaScript</button>
     <button>Estudar SQL</button>
     <button>Estudar Linux</button>
 </div>
 <p id="resultado"></p>
-<script src="js.js"></script>
 
+
+<!-- ==================== 25 - Select de curso (repetido do 17) ==================== -->
 <select id="curso">
     <option value="">Selecione um curso</option>
     <option value="javascript">JavaScript</option>
@@ -210,13 +221,18 @@
 <p id="resultado"></p>
 
 
+<!-- ==================== 26 - Enviar nome ==================== -->
 <input id="nome" placeholder="Digite seu nome">
 <button id="botao">Enviar</button>
 <p id="resultado"></p>
 
 
+<!-- ==================== 27 - Input de preço ==================== -->
 <input id="preco" type="number" placeholder="Digite um preço">
 <p id="resultado"></p>
+
+
+<!-- ==================== 28 - Painel de produtos ==================== -->
 <h2 id="titulo">Painel de produtos</h2>
 
 <p id="descricao">Nenhum produto selecionado.</p>
@@ -225,6 +241,8 @@
 <button class="produto">Mouse</button>
 <button class="produto">Monitor</button>
 
+
+<!-- ==================== 29 - Cadastro com senha ==================== -->
 <form id="formularioCadastro">
     <label for="nome">Nome:</label>
     <input type="text" id="nome" required>
@@ -240,7 +258,7 @@
 <p id="resultado"></p>
 
 
-
+<!-- ==================== 30 - Cadastro de e-mail ==================== -->
 <form id="formulario">
     <label for="email">E-mail:</label>
     <input id="email" type="email" required>
@@ -251,6 +269,7 @@
 </form>
 
 
+<!-- ==================== 31 - Favoritar e desativar produto ==================== -->
 <h2 id="titulo">Produtos</h2>
 
 <div id="produto">
@@ -259,12 +278,17 @@
     <button id="desativar">Desativar produto</button>
 </div>
 
+
+<!-- ==================== 32 - Lista de gastos ==================== -->
 <ul id="listaGastos">
   <li class="itemGasto">Mercado</li>
   <li class="itemGasto">Internet</li>
   <li class="itemGasto">Transporte</li>
 </ul>
 <p id="contadorGastos"></p>
+
+
+<!-- ==================== 33 - Título, descrição e nome ==================== -->
 <style>
   .destaque { color: red; font-weight: bold; }
 </style>
@@ -275,23 +299,29 @@
 <button id="botaoMostrar">Mostrar</button>
 <p id="resultadoNome"></p>
 
+
+<!-- ==================== 34 - Lista de metas ==================== -->
 <ul id="listaMetas"></ul>
 <p id="mensagemVazia"></p>
 
 
+<!-- ==================== 35 - Formulário de despesas ==================== -->
 <form id="formDespesa">
-  <input type="text" id="descricaoDespesa" value="Academia">h
+  <input type="text" id="descricaoDespesa" value="Academia">
   <input type="number" id="valorDespesa" value="89.9">
-  <select id="categoriaDespesa">       
+  <select id="categoriaDespesa">
     <option value="saude" selected>Saúde</option>
     <option value="lazer">Lazer</option>
     <option value="casa">Casa</option>
-    </select>
+  </select>
   <input type="checkbox" id="pagaDespesa" checked>
   <button type="submit" id="botaoSalvar">Salvar</button>
 </form>
 <ul id="listaDespesas"></ul>
-<p id="statusDespesa"></p> 
+<p id="statusDespesa"></p>
+
+
+<!-- ==================== 36 - Cadastro de produto com preço ==================== -->
 <div>
     <h1>Cadastro de produtos</h1>
     <input id="nomeProduto" type="text"
@@ -303,7 +333,7 @@
 </div>
 
 
-
+<!-- ==================== 37 - Filtro de assinaturas ==================== -->
 <form id="filtroAssinaturas">
   <select id="categoriaFiltro">
     <option value="todas">Todas</option>
@@ -321,10 +351,7 @@
 </style>
 
 
-
-
-
-
+<!-- ==================== 38 - Meu painel ==================== -->
 <h1 id="titulo">Meu painel</h1>
 <p class="aviso">Carregando...</p>
 <p class="aviso">Aguarde</p>
@@ -333,8 +360,6 @@
   <li>Item B</li>
 </ul>
 
-
-
+<script src="js.js"></script>
 </body>
-
 </html>
