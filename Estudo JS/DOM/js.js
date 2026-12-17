@@ -1006,3 +1006,152 @@ botaoADD2.addEventListener("click", function() {
 })
 
 
+// 1
+const titulo1 = document.querySelector("#titulo1");
+titulo1.textContent = "Aprendendo DOM";
+titulo1.style.color = "blue";
+
+// 2
+document.querySelectorAll(".fruta").forEach((fruta) => {
+  fruta.classList.add("destaque");
+  console.log(fruta.textContent);
+});
+
+// 3
+document.querySelector("#btnTema").addEventListener("click", () => {
+  document.body.classList.toggle("escuro");
+});
+
+// 4
+const link4 = document.querySelector("#link4");
+link4.setAttribute("href", "https://github.com/tymotty");
+link4.setAttribute("target", "_blank");
+link4.setAttribute("rel", "noopener noreferrer"); // a nova aba não controla a sua
+
+// 5
+const contador = document.querySelector("#contador");
+let cliques = 0;
+document.querySelector("#btnMais").addEventListener("click", () => {
+  cliques++;
+  contador.textContent = cliques;
+});
+
+// 6
+const campoNome = document.querySelector("#campoNome");
+const saudacao = document.querySelector("#saudacao");
+campoNome.addEventListener("input", () => {
+  const nomeDigitado = campoNome.value.trim();
+  saudacao.textContent = nomeDigitado ? `Olá, ${nomeDigitado}!` : "Olá!";
+});
+
+// 7
+const campoItem = document.querySelector("#campoItem");
+const listaItens = document.querySelector("#listaItens");
+function adicionarItem() {
+  const textoItem = campoItem.value.trim();
+  if (!textoItem) return;
+  const novoLi = document.createElement("li");
+  novoLi.textContent = textoItem;
+  listaItens.appendChild(novoLi);
+  campoItem.value = "";
+}
+document.querySelector("#btnAdd").addEventListener("click", adicionarItem);
+campoItem.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") adicionarItem();
+});
+
+// 8
+const formCad = document.querySelector("#formCad");
+formCad.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const email = document.querySelector("#email").value.trim();
+  const erro = document.querySelector("#erro");
+  if (!email.includes("@")) {
+    erro.textContent = "E-mail inválido";
+    return;
+  }
+  erro.textContent = "Cadastrado!";
+  formCad.reset();
+});
+
+// 9
+document.querySelector("#listaTarefas").addEventListener("click", (event) => {
+  if (event.target.matches(".remover")) {
+    event.target.closest("li").remove();
+  } else if (event.target.matches("span")) {
+    event.target.classList.toggle("feito");
+  }
+});
+
+// 10
+const catalogo = [
+  { nome: "Teclado", preco: 120 },
+  { nome: "Mouse", preco: 60 },
+  { nome: "Monitor", preco: 900 },
+];
+const listaProdutos = document.querySelector("#produtos");
+function renderProdutos(itens) {
+  listaProdutos.replaceChildren(); // limpa a lista
+  itens.forEach(({ nome, preco }) => {
+    const li = document.createElement("li");
+    li.textContent = `${nome} - R$ ${preco.toFixed(2)}`;
+    listaProdutos.appendChild(li);
+  });
+}
+document.querySelector("#busca").addEventListener("input", (event) => {
+  const termo = event.target.value.toLowerCase();
+  renderProdutos(catalogo.filter((p) => p.nome.toLowerCase().includes(termo)));
+});
+renderProdutos(catalogo);
+
+// 11
+const comentario = document.querySelector("#comentario");
+document.querySelector("#btnComentar").addEventListener("click", () => {
+  const p = document.createElement("p");
+  p.textContent = comentario.value; // textContent não interpreta HTML; innerHTML abriria XSS
+  document.querySelector("#mural").appendChild(p);
+  comentario.value = "";
+});
+
+// 12
+const formGasto = document.querySelector("#formGasto");
+const listaGastos = document.querySelector("#gastos");
+let gastos = JSON.parse(localStorage.getItem("gastos")) || [];
+
+function renderGastos() {
+  listaGastos.replaceChildren();
+  gastos.forEach((gasto) => {
+    const li = document.createElement("li");
+    li.textContent = `${gasto.desc} - R$ ${gasto.valor.toFixed(2)} `;
+    const botao = document.createElement("button");
+    botao.textContent = "Remover";
+    botao.dataset.id = gasto.id;
+    li.appendChild(botao);
+    listaGastos.appendChild(li);
+  });
+  const soma = gastos.reduce((acc, g) => acc + g.valor, 0);
+  document.querySelector("#total").textContent = `Total: R$ ${soma.toFixed(2)}`;
+}
+
+function salvarEMostrar() {
+  localStorage.setItem("gastos", JSON.stringify(gastos));
+  renderGastos();
+}
+
+formGasto.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const desc = document.querySelector("#descGasto").value.trim();
+  const valor = Number(document.querySelector("#valorGasto").value);
+  if (!desc || valor <= 0) return;
+  gastos.push({ id: Date.now(), desc, valor });
+  salvarEMostrar();
+  formGasto.reset();
+});
+
+listaGastos.addEventListener("click", (event) => {
+  if (!event.target.matches("button")) return;
+  gastos = gastos.filter((g) => g.id !== Number(event.target.dataset.id));
+  salvarEMostrar();
+});
+
+renderGastos();
