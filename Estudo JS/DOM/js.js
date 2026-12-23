@@ -1029,7 +1029,7 @@ link4.setAttribute("target", "_blank");
 link4.setAttribute("rel", "noopener noreferrer"); // a nova aba não controla a sua
 
 // 5
-const contador = document.querySelector("#contador");
+const contado = document.querySelector("#contador");
 let cliques = 0;
 document.querySelector("#btnMais").addEventListener("click", () => {
   cliques++;
@@ -1037,7 +1037,7 @@ document.querySelector("#btnMais").addEventListener("click", () => {
 });
 
 // 6
-const campoNome = document.querySelector("#campoNome");
+const campoNom = document.querySelector("#campoNome");
 const saudacao = document.querySelector("#saudacao");
 campoNome.addEventListener("input", () => {
   const nomeDigitado = campoNome.value.trim();
@@ -1074,3 +1074,35 @@ formCad.addEventListener("submit", (event) => {
   formCad.reset();
 });
 
+//01 - Fácil
+//Objetivo: selecionar elementos únicos
+// a) Pegue o título pelo id e guarde em "tituloLoja"
+const tituloLoja = document.querySelector("#titulo-loja")
+// b) Pegue o parágrafo pela classe e guarde em "avisoFrete"
+const avisoFrete = document.querySelector(".aviso")
+// c) Mostre os dois no console
+console.log(tituloLoja)
+console.log(avisoFrete)
+
+
+
+//02 - Médio
+//Objetivo: selecionar vários elementos
+// a) Pegue todos os <li> que estão dentro de #lista-tech (guarde em "itensTech")
+const itensTech = document.querySelectorAll("#lista-tech")
+// b) Mostre no console quantos itens existem
+console.log(itensTech.length)
+// c) Mostre o primeiro e o último item (o último deve funcionar mesmo se a lista crescer)
+console.log(itensTech[0].length)
+console.log(itensTech[-1].length)
+// d) Percorra a lista e mostre cada item no console
+console.log(itensTech)
+
+
+//03 - Difícil
+//Objetivo: buscar dentro de um elemento e combinar seletores
+// a) Selecione a seção #estoque e guarde em "secaoEstoque"
+// b) Buscando DENTRO de secaoEstoque, pegue os produtos que também são promoção
+// c) Pegue o primeiro produto da categoria "games" do estoque
+// d) Pegue os produtos do estoque que NÃO são promoção
+// Regra: nada da #vitrine pode aparecer nos resultados
